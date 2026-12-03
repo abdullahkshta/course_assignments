@@ -14,4 +14,5 @@ export const configService = {
   JWT_REF_USER_SECRET: process.env.JWT_REF_USER_SECRET,
   JWT_ACC_EXP: Number(process.env.JWT_ACC_EXP),
   JWT_REF_EXP: process.env.JWT_REF_EXP,
+  GOOGlE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID.split(","),
 };

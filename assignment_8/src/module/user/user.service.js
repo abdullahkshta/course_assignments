@@ -11,6 +11,6 @@ export const updateUser = async ({ filter, data }) => {
 export const deleteUser = async ({ filter }) => {
   return await fn.deleteOne({ model, filter });
 };
-export const getUserBK = async ({ PK }) => {
-  return await fn.findBK({ model, PK });
+export const getUserBK = async ({ PK, pro }) => {
+  return await fn.findBK({ model, PK, pro });
 };

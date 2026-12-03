@@ -3,9 +3,10 @@ import { configService } from "./config/comfig.service.js";
 import { con } from "./db/connction.js";
 import { errHandler, decryption } from "./common/index.js";
 import { authRouter, userRouter } from "./module/index.js";
+import cors from "cors";
 
 const app = express();
-app.use(express.json());
+app.use(cors(), express.json());
 
 app.use("/user", userRouter);
 app.use("/auth", authRouter);

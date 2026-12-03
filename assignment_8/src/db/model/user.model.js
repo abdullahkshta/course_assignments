@@ -1,5 +1,5 @@
 import mongoose, { Schema } from "mongoose";
-import { genderEnum, userRole } from "../../common/enums/index.js";
+import { genderEnum, provided, userRole } from "../../common/enums/index.js";
 const userSchema = new Schema(
   {
     firstName: {
@@ -26,16 +26,24 @@ const userSchema = new Schema(
       lowercase: true,
       match: /^[a-zA-Z].*@[a-zA-Z]+\.(com|net|org)$/,
     },
+    provider: {
+      type: Number,
+      enum: Object.values(provided),
+      default: provided.system,
+    },
     password: {
       type: String,
-      required: true,
+      required: function () {
+        return this.provider == provided.system;
+      },
       min: 6,
-      max: 20,
       trim: true,
+    },
+    picture: {
+      type: String,
     },
     phone: {
       type: String,
-      required: true,
     },
     age: {
       type: Number,

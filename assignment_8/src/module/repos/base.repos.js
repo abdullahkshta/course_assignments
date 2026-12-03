@@ -50,8 +50,8 @@ export const fn = {
   deleteOne: async ({ model, filter }) => {
     return await model.deleteOne({ filter });
   },
-  findBK: async ({ model, PK }) => {
-    return await model.findById(PK);
+  findBK: async ({ model, PK, pro }) => {
+    return await model.findById(PK, pro);
   },
   findOne: async ({ model, filter }) => {
     return await model.findOne(filter);
