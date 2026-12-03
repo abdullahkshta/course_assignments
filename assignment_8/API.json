@@ -22,14 +22,9 @@
             "url": {
               "raw": "http://localhost:3000/user/admin-profile",
               "protocol": "http",
-              "host": [
-                "localhost"
-              ],
+              "host": ["localhost"],
               "port": "3000",
-              "path": [
-                "user",
-                "admin-profile"
-              ]
+              "path": ["user", "admin-profile"]
             }
           },
           "response": []
@@ -53,13 +48,35 @@
             "url": {
               "raw": "http://localhost:3000/user/profile",
               "protocol": "http",
-              "host": [
-                "localhost"
-              ],
+              "host": ["localhost"],
               "port": "3000",
-              "path": [
-                "user",
-                "profile"
+              "path": ["user", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "profile Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/user?id=6b0c92954945a665690092a2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["user"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "6b0c92954945a665690092a2"
+                }
               ]
             }
           },
@@ -93,14 +110,9 @@
             "url": {
               "raw": "http://localhost:3000/auth/signup",
               "protocol": "http",
-              "host": [
-                "localhost"
-              ],
+              "host": ["localhost"],
               "port": "3000",
-              "path": [
-                "auth",
-                "signup"
-              ]
+              "path": ["auth", "signup"]
             }
           },
           "response": []
@@ -111,9 +123,7 @@
             {
               "listen": "test",
               "script": {
-                "exec": [
-                  ""
-                ],
+                "exec": [""],
                 "type": "text/javascript"
               }
             }
@@ -130,14 +140,9 @@
             "url": {
               "raw": "http://localhost:3000/auth/rotate-token",
               "protocol": "http",
-              "host": [
-                "localhost"
-              ],
+              "host": ["localhost"],
               "port": "3000",
-              "path": [
-                "auth",
-                "rotate-token"
-              ]
+              "path": ["auth", "rotate-token"]
             }
           },
           "response": []
@@ -172,14 +177,9 @@
             "url": {
               "raw": "http://localhost:3000/auth/login",
               "protocol": "http",
-              "host": [
-                "localhost"
-              ],
+              "host": ["localhost"],
               "port": "3000",
-              "path": [
-                "auth",
-                "login"
-              ]
+              "path": ["auth", "login"]
             }
           },
           "response": []

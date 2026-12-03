@@ -1,5 +1,5 @@
 import { Router } from "express";
-import * as us from "./user.service.js";
+import * as rs from "./user.service.js";
 import {
   responses as re,
   auth,
@@ -8,7 +8,9 @@ import {
   decryption,
   authoriz,
   userRole,
+  validation,
 } from "../../common/index.js";
+import { IdSchema } from "./vaidation.js";
 export const userRouter = Router();
 userRouter.get("/profile", auth(tokenType.ACC), async (req, res, next) => {
   try {
@@ -29,12 +31,17 @@ userRouter.get(
     }
   },
 );
-// userRouter.use(async (req, res, next) => {
-//   return await re.notFound(res);
-// });
-// userRouter.use((err, req, res, next) => {
-//   return res.status(err.cause || 500).json({
-//     stack: err.stack,
-//     err,
-//   });
-// });
+userRouter.get("/", validation(IdSchema), async (req, res, next) => {
+  try {
+    const id = req.validate.query.id;
+    if (!id) return re.badReq(res, undefined, " id undefined");
+    const user = await rs.getUserBK({
+      PK: id,
+      pro: { userName: 1, email: 1, picture: 1 },
+    });
+    if (user) return re.fetched(res, user, "done");
+    return re.badReq(res, undefined, "user is not exists");
+  } catch (err) {
+    return re.serverError(res, err);
+  }
+});

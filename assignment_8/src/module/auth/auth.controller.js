@@ -10,34 +10,43 @@ import {
   auth,
   tokenType,
   userRole,
+  validation,
 } from "../../common/index.js";
+import { loginSchema, signupSchema } from "./validation.js";
 import { configService } from "../../config/comfig.service.js";
+
 export const authRouter = Router();
 // const lib = hashingEnum.argon2;
 const lib = "";
-authRouter.post("/signup", async (req, res, next) => {
+authRouter.post("/signup", validation(signupSchema), async (req, res, next) => {
   try {
-    req.body.password = await hashData({ plainText: req.body.password, lib });
-    req.body.phone = encrypted(req.body.phone);
-    const user = await ur.createUser({ data: req.body });
+    const valid = req.validate;
+    const exsitsUser = await ur.findUser({
+      filter: { email: valid.body.email },
+    });
+    if (exsitsUser) return re.badReq(res, 400, "user Already exists");
+    valid.body.password = await hashData({
+      plainText: valid.body.password,
+      lib,
+    });
+    valid.body.phone = encrypted(valid.body.phone);
+    const user = await ur.createUser({ data: valid.body });
     if (user) {
-      return re.created(res, "", "user signed-up Successfully");
+      return re.created(res, user, "user signed-up Successfully");
     } else {
       return re.badReq(res, undefined, "Email is already Exists");
     }
   } catch (err) {
-    if (err.code == 11000) {
-      return re.badReq(res, 409, "Email is already Exists");
-    }
     return re.serverError(res, err);
   }
 });
-authRouter.post("/login", async (req, res, next) => {
+authRouter.post("/login", validation(loginSchema), async (req, res, next) => {
   try {
-    const user = await ur.findUser({ filter: { email: req.body.email } });
+    const valid = req.validate;
+    const user = await ur.findUser({ filter: { email: valid.body.email } });
     if (user) {
       const compare = await compareHashed({
-        plainText: req.body.password,
+        plainText: valid.body.password,
         encrypted: user.password,
         lib,
       });
@@ -64,8 +73,6 @@ authRouter.post(
       const payload = req.payload;
       const accTokenEXP = payload.iat + configService.JWT_ACC_EXP;
       const currDate = Math.ceil(Date.now() / 1000);
-      console.log(currDate);
-      console.log(accTokenEXP);
 
       if (accTokenEXP <= currDate) {
         const token = createTokens({
@@ -83,3 +90,7 @@ authRouter.post(
     }
   },
 );
+authRouter.post("/loginWithGmail", async (req, res, next) => {
+  let data = await ur.loginWithGmail(req.body);
+  return re.created(res, data, "user Created");
+});
