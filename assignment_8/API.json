@@ -22,9 +22,14 @@
             "url": {
               "raw": "http://localhost:3000/user/admin-profile",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["user", "admin-profile"]
+              "path": [
+                "user",
+                "admin-profile"
+              ]
             }
           },
           "response": []
@@ -48,9 +53,14 @@
             "url": {
               "raw": "http://localhost:3000/user/profile",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["user", "profile"]
+              "path": [
+                "user",
+                "profile"
+              ]
             }
           },
           "response": []
@@ -69,14 +79,137 @@
             "url": {
               "raw": "http://localhost:3000/user?id=6b0c92954945a665690092a2",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["user"],
+              "path": [
+                "user"
+              ],
               "query": [
                 {
                   "key": "id",
                   "value": "6b0c92954945a665690092a2"
                 }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "profile-picture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Avatar",
+                  "type": "file",
+                  "src": "/C:/Users/abdullah/Pictures/Acer/2025_Acer_Consumer_Option_3840x2400.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/profile-picture",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "profile-picture"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload images by field",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "gallery",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/abdullah/Pictures/Acer/2025_Acer_Consumer_Default_3840x2400.jpg",
+                    "/C:/Users/abdullah/Pictures/Acer/2025_Acer_Consumer_Option_3840x2400.jpg"
+                  ]
+                },
+                {
+                  "key": "CV",
+                  "type": "file",
+                  "src": "/C:/Users/abdullah/Downloads/Assignment7.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/images-field",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "images-field"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload images",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/abdullah/Pictures/Acer/2025_Acer_Consumer_Default_3840x2400.jpg",
+                    "/C:/Users/abdullah/Pictures/Acer/2025_Acer_Consumer_Option_3840x2400.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/images",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "images"
               ]
             }
           },
@@ -100,7 +233,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"userName\":\"abdullah Mo\",\n    \"email\":\"aa2@a.com\",\n    \"password\":\"3902cvlisdjf\",\n    \"phone\":\"01011995900\",\n    \"gender\":0,\n    \"role\":0\n}",
+              "raw": "{\n    \"userName\":\"abdullah Mo\",\n    \"email\":\"abdullahkshta740@gmail.com\",\n    \"password\":\"35602cvlisdjf\",\n    \"phone\":\"+201011995900\",\n    \"gender\":0,\n    \"role\":0\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -110,9 +243,174 @@
             "url": {
               "raw": "http://localhost:3000/auth/signup",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["auth", "signup"]
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "confirm-email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "en",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"otp\":\"2992\",\n    \"email\":\"abdullahkshta740@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/confirm-email",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "confirm-email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "resendOTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "en",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"subject\":\"signup\",\n    \"email\":\"abdullahkshta740@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/resendOTP",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "resendOTP"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "forget-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "en",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\":\"abdullahkshta740@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/forget-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "forget-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reset-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "en",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\":\"abdullahkshta740@gmail.com\",\n    \"otp\":\"2410\",\n    \"newPassword\":\"123Aa@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/reset-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "reset-password"
+              ]
             }
           },
           "response": []
@@ -123,7 +421,9 @@
             {
               "listen": "test",
               "script": {
-                "exec": [""],
+                "exec": [
+                  ""
+                ],
                 "type": "text/javascript"
               }
             }
@@ -137,12 +437,27 @@
                 "type": "text"
               }
             ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{refreshToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "url": {
               "raw": "http://localhost:3000/auth/rotate-token",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["auth", "rotate-token"]
+              "path": [
+                "auth",
+                "rotate-token"
+              ]
             }
           },
           "response": []
@@ -164,10 +479,16 @@
           ],
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "ar",
+                "type": "text"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\":\"aa3@a.com\",\n  \"password\":\"3902cvlisdjf\"\n}",
+              "raw": "{\n  \"email\":\"abdullahkshta740@gmail.com\",\n  \"password\":\"35602cvlisdjf\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -177,9 +498,72 @@
             "url": {
               "raw": "http://localhost:3000/auth/login",
               "protocol": "http",
-              "host": ["localhost"],
+              "host": [
+                "localhost"
+              ],
               "port": "3000",
-              "path": ["auth", "login"]
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let responses = pm.response.json();",
+                  "pm.environment.set(\"accessToken\", responses.data.tokens.accessToken);",
+                  "pm.environment.set(\"refreshToken\", responses.data.tokens.refreshToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "ar",
+                "type": "text"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{refreshToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"action\":1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "logout"
+              ]
             }
           },
           "response": []
