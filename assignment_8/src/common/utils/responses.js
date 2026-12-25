@@ -43,12 +43,19 @@ const responses = {
     res,
     error = null,
     message = "There is something worrng in the server",
+    cause,
   ) => {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+    const statusCode =
+      cause ?? error?.cause ?? StatusCodes.INTERNAL_SERVER_ERROR;
+    const finalMessage = error?.message || message;
+
+    return res.status(statusCode).json({
       success: false,
-      message: message,
-      error: error.stack,
-      //     error: process.env.NODE_ENV === "development" ? error?.message : undefined,
+      message: finalMessage,
+      ...(process.env.NODE_ENV === "development" && {
+        error: error?.message ?? null,
+        stack: error?.stack ?? null,
+      }),
     });
   },
 };

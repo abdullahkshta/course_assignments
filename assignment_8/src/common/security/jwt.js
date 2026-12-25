@@ -6,11 +6,14 @@ export const createTokens = ({
   options = {},
   role = userRole.user,
 }) => {
+  const u32 = new Uint32Array(2);
+  const jwtid = crypto.getRandomValues(u32).join("");
   const accessToken = createToken({
     payload: payload,
     options: {
       ...options,
       expiresIn: configService.JWT_ACC_EXP,
+      jwtid,
     },
     role: role,
     tokType: tokenType.ACC,
@@ -20,6 +23,7 @@ export const createTokens = ({
     options: {
       ...options,
       expiresIn: configService.JWT_REF_EXP,
+      jwtid,
     },
     role: role,
     tokType: tokenType.REF,

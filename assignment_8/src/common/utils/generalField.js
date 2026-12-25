@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { genderEnum, userRole } from "../enums/index.js";
+import { emailEvent, genderEnum, userRole } from "../enums/index.js";
 import { messages } from "./messages.js";
 const setMessage = ({ schema, message }) => {
   return z.unknown().transform((val, ctx) => {
@@ -40,5 +40,17 @@ export const fieldSchema = (lang = "en") => ({
   role: setMessage({
     schema: z.enum(userRole),
     message: messages.role[lang],
+  }),
+  otp: setMessage({
+    schema: z.string(),
+    message: messages.otp[lang],
+  }),
+  subject: setMessage({
+    schema: z.enum(emailEvent),
+    message: messages.subject[lang],
+  }),
+  file: setMessage({
+    schema: z.file(),
+    message: messages.file[lang],
   }),
 });
