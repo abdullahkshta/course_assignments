@@ -7,20 +7,16 @@ import {
   compareHashed,
 } from "../index.js";
 import { findUser } from "../../module/user/user.service.js";
-import { get, revokeKey } from "../index.js";
 import jwt from "jsonwebtoken";
-export const auth = async (tokenType = userRole.user) => {
+export const auth = (tokenType = userRole.user) => {
   return async (req, res, next) => {
     try {
       const [prefix, token] = req.headers.authorization.split(" ");
       if (!token) re.badReq(res, undefined, "there is no token");
       let user, payload, checkUser;
-      const { audience, sub, jti, iat } = jwt.decode(token);
-      const jwtid = await get({ key: revokeKey({ user: sub }) });
-      if (jwtid == jti) return re.badReq(res, 403, " you logged out ");
-
       switch (prefix) {
         case authType.bearer: {
+          const { audience } = jwt.decode(token);
           payload = verifyToken({
             token: token,
             role: audience[0],
@@ -50,14 +46,10 @@ export const auth = async (tokenType = userRole.user) => {
           break;
         }
       }
-      if (!checkUser) {
+      if (!checkUser)
         return re.badReq(res, 403, "Check of your data that you submit it ");
-      }
-      const loggedout = Math.floor(new Date(user.loggedoutAT).getTime() / 1000);
-      if (loggedout && loggedout > iat) {
-        return re.badReq(res, undefined, "you loggedout of All devices");
-      }
       req.user = user;
+      user.phone = decryption(user.phone);
       payload ? (req.payload = payload) : "";
       return next();
     } catch (err) {

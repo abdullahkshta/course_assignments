@@ -61,8 +61,6 @@ const userSchema = new Schema(
       enum: Object.values(userRole),
       default: userRole.user,
     },
-    loggedoutAT: { type: Date },
-    confirmUser: { type: Date },
   },
   {
     timestamps: true,

@@ -59,7 +59,4 @@ export const fn = {
   deleteAll: async ({ model, filter }) => {
     return await model.deleteMany(filter);
   },
-  findAndUpdate: async ({ model, filter, data }) => {
-    return await model.findOneAndUpadte();
-  },
 };

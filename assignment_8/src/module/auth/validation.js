@@ -19,31 +19,3 @@ export const signupSchema = (lang) => {
     }),
   });
 };
-export const confirmEmail = (lang) =>
-  z.object({
-    body: z.strictObject({
-      email: fieldSchema(lang).email,
-      otp: fieldSchema(lang).otp,
-    }),
-  });
-export const resendOTP = (lang) =>
-  z.object({
-    body: z.strictObject({
-      subject: fieldSchema(lang).subject,
-      email: fieldSchema(lang).email,
-    }),
-  });
-export const resetPassword = (lang) =>
-  z.object({
-    body: z.strictObject({
-      newPassword: fieldSchema(lang).password,
-      email: fieldSchema(lang).email,
-      otp: fieldSchema(lang).otp,
-    }),
-  });
-export const forgotPassword = (lang) =>
-  z.object({
-    body: z.strictObject({
-      email: fieldSchema(lang).email,
-    }),
-  });
