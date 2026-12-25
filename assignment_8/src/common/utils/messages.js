@@ -27,16 +27,4 @@ export const messages = {
     en: "Invalid user role",
     ar: "صلاحية المستخدم غير صحيحة",
   },
-  otp: {
-    en: "Invalid OTP",
-    ar: "كود تحقق المستخدم غير صحيحة",
-  },
-  subject: {
-    en: "subject does not provider",
-    ar: "المهام غير معرفه",
-  },
-  file: {
-    en: "Unsupperted File Type",
-    ar: "نوع ملف غير مدعوم",
-  },
 };
