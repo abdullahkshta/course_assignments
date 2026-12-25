@@ -104,12 +104,7 @@ userRouter.post(
       const extentions = req.filesData;
       const buffers = req.files;
       const rejected = req.fileRejected;
-      // await rs.uploadImages({
-      //   extentions,
-      //   buffers,
-      //   userId: req.user._id.toString(),
-      // });
-      // console.log({ extentions, rejected });
+
       return re.actionDone(res, "", { extentions, rejected });
     } catch (err) {
       return re.serverError(res, err);
